@@ -4,6 +4,14 @@
   "channelTitle": "CIT West",
   "videos": [
     {
+      "id": "WsQqGNzMHNM",
+      "title": "Enjoy the freedom of the Holy Spirit",
+      "publishedAt": "2026-11-18T00:00:35Z",
+      "thumbnail": "https://i.ytimg.com/vi/WsQqGNzMHNM/maxresdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=WsQqGNzMHNM",
+      "embedUrl": "https://www.youtube-nocookie.com/embed/WsQqGNzMHNM"
+    },
+    {
       "id": "GtZeNyYUFZs",
       "title": "Let the Lord write words upon your heart",
       "publishedAt": "2026-11-09T17:42:02Z",
@@ -18,14 +26,6 @@
       "thumbnail": "https://i.ytimg.com/vi/Sg1C_XrJDCk/maxresdefault.jpg",
       "url": "https://www.youtube.com/watch?v=Sg1C_XrJDCk",
       "embedUrl": "https://www.youtube-nocookie.com/embed/Sg1C_XrJDCk"
-    },
-    {
-      "id": "DOo6MZabF1c",
-      "title": "For when I am weak, then l am strong.",
-      "publishedAt": "2026-10-25T20:53:19Z",
-      "thumbnail": "https://i.ytimg.com/vi/DOo6MZabF1c/maxresdefault.jpg",
-      "url": "https://www.youtube.com/watch?v=DOo6MZabF1c",
-      "embedUrl": "https://www.youtube-nocookie.com/embed/DOo6MZabF1c"
     }
   ]
 }
