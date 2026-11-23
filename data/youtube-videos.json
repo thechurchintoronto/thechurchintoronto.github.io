@@ -4,6 +4,14 @@
   "channelTitle": "CIT West",
   "videos": [
     {
+      "id": "K397MZuRvr8",
+      "title": "Become the image of Christ",
+      "publishedAt": "2026-11-23T01:05:19Z",
+      "thumbnail": "https://i.ytimg.com/vi/K397MZuRvr8/maxresdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=K397MZuRvr8",
+      "embedUrl": "https://www.youtube-nocookie.com/embed/K397MZuRvr8"
+    },
+    {
       "id": "WsQqGNzMHNM",
       "title": "Enjoy the freedom of the Holy Spirit",
       "publishedAt": "2026-11-18T00:00:35Z",
@@ -18,14 +26,6 @@
       "thumbnail": "https://i.ytimg.com/vi/GtZeNyYUFZs/maxresdefault.jpg",
       "url": "https://www.youtube.com/watch?v=GtZeNyYUFZs",
       "embedUrl": "https://www.youtube-nocookie.com/embed/GtZeNyYUFZs"
-    },
-    {
-      "id": "Sg1C_XrJDCk",
-      "title": "Motivated by the love of Christ, live a life of evangelism",
-      "publishedAt": "2026-11-07T05:44:09Z",
-      "thumbnail": "https://i.ytimg.com/vi/Sg1C_XrJDCk/maxresdefault.jpg",
-      "url": "https://www.youtube.com/watch?v=Sg1C_XrJDCk",
-      "embedUrl": "https://www.youtube-nocookie.com/embed/Sg1C_XrJDCk"
     }
   ]
 }
