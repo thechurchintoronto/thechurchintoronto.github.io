@@ -21,10 +21,33 @@ const $=id=>document.getElementById(id),esc=s=>String(s??'').replace(/[&<>"']/g,
 let date='2026-10-21';function persist(){try{localStorage.setItem('wednesday-campus-v1',JSON.stringify(data));$('saved').textContent='已保存于本机浏览器；请定期导出备份。'}catch(e){$('saved').textContent='本机存储失败，请立即导出备份。'}}
 function count(s){return s?s.split('、').filter(Boolean).length:0}
 function splitNames(s){return String(s||'').split(/[、，,;；\n]+/).map(x=>x.trim()).filter(Boolean)}
-function nameRoster(){const names=new Set();Object.values(data).forEach(w=>{['offline','online'].forEach(k=>splitNames(w[k]).forEach(n=>names.add(n)))});return [...names].sort((a,b)=>a.localeCompare(b,'zh-Hans-CN'))}
+function attendanceStats(){
+ const stats=new Map();
+ Object.entries(data).forEach(([week,w])=>{
+  if(w.uncertain)return;
+  const present=new Set([...splitNames(w.offline),...splitNames(w.online)]);
+  present.forEach(n=>{
+   const old=stats.get(n)||{weeks:0,last:''};
+   old.weeks++;if(week>old.last)old.last=week;stats.set(n,old);
+  });
+ });
+ return stats;
+}
+function nameRoster(){
+ const stats=attendanceStats(),names=new Set();
+ Object.values(data).forEach(w=>['offline','online'].forEach(k=>splitNames(w[k]).forEach(n=>names.add(n))));
+ return [...names].sort((a,b)=>{
+  const x=stats.get(a)||{weeks:0,last:''},y=stats.get(b)||{weeks:0,last:''};
+  return y.weeks-x.weeks||y.last.localeCompare(x.last)||a.localeCompare(b,'zh-Hans-CN');
+ });
+}
 function attendancePicker(k,label,d){
- const chosen=new Set(splitNames(d[k])),names=new Set([...nameRoster(),...chosen]);
- return '<div><h3>'+label+'</h3><p class="hint">从历次线下／线上名单中勾选；新增姓名会进入今后的可选名单。取消勾选只影响本周。</p><div class="roster" data-roster="'+k+'">'+[...names].sort((a,b)=>a.localeCompare(b,'zh-Hans-CN')).map(n=>'<label class="person-option"><input type="checkbox" data-attendance="'+k+'" value="'+esc(n)+'" '+(chosen.has(n)?'checked':'')+'><span>'+esc(n)+'</span></label>').join('')+'</div><div class="row" style="margin-top:10px"><input type="text" data-new-name="'+k+'" placeholder="新增姓名（可用顿号分隔）"><button class="secondary" data-add-name="'+k+'">增加</button></div><p class="hint">本周已选 '+chosen.size+' 人</p></div>'
+ const chosen=new Set(splitNames(d[k])),stats=attendanceStats();
+ const names=[...new Set([...nameRoster(),...chosen])].sort((a,b)=>{
+  const x=stats.get(a)||{weeks:0,last:''},y=stats.get(b)||{weeks:0,last:''};
+  return y.weeks-x.weeks||y.last.localeCompare(x.last)||a.localeCompare(b,'zh-Hans-CN');
+ });
+ return '<div><h3>'+label+'</h3><p class="hint">按历史出席周数由高到低排序（线下、线上合计）；相同次数按最近出席排序。历史名单只是候选人，不代表本周到会；请按实际情况勾选。</p><div class="roster" data-roster="'+k+'">'+names.map(n=>'<label class="person-option"><input type="checkbox" data-attendance="'+k+'" value="'+esc(n)+'" '+(chosen.has(n)?'checked':'')+'><span>'+esc(n)+' <small style="color:#65748a">('+((stats.get(n)||{}).weeks||0)+'周)</small></span></label>').join('')+'</div><div class="row" style="margin-top:10px"><input type="text" data-new-name="'+k+'" placeholder="新增姓名（可用顿号分隔）"><button class="secondary" data-add-name="'+k+'">增加</button></div><p class="hint">本周已选 '+chosen.size+' 人</p></div>'
 }
 
 function render(){if(!data[date]){date=Object.keys(data).sort().reverse()[0];if(!date)return;}const d=data[date];d.events=d.events||[];$('week').innerHTML=Object.keys(data).sort().reverse().map(x=>'<option value="'+esc(x)+'">'+esc(x)+'（周三）</option>').join('');$('week').value=date;$('source').textContent=d.uncertain?'原稿日期疑似重复，待核实':'对应周五：'+(d.friday||'待补录');$('summary').innerHTML=[['线下名单项',count(d.offline)],['线上名单项',count(d.online)],['未到会名单项',count(d.absent)],['本周事项',d.tasks.length]].map(x=>'<div class="stat"><strong>'+x[1]+'</strong><br>'+x[0]+'</div>').join('');
